@@ -99,11 +99,13 @@
   function initials(s) { return s.split(/\s+/).filter(function (w) { return /^[A-Za-z]/.test(w); }).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join(''); }
   var EXTS = ['png', 'jpg', 'jpeg', 'svg', 'webp'];
   function logoTile(p) {
-    var t = el('div', 'ptile'), fb = el('div', 'pl', initials(p.name));
-    if (!p.logo) { t.appendChild(fb); return t; }
+    var t = el('div', 'ptile'), fb = el('div', 'pl', initials(p.name)), srcs = [];
+    if (p.logo) srcs.push(p.logo);
+    if (p.local) EXTS.forEach(function (x) { srcs.push(p.local + '.' + x); });
+    if (!srcs.length) { t.appendChild(fb); return t; }
     var img = new Image(), i = 0; img.alt = p.name + ' logo'; img.loading = 'lazy';
-    img.onerror = function () { i++; if (i < EXTS.length) { img.src = p.logo + '.' + EXTS[i]; } else { img.remove(); t.appendChild(fb); } };
-    img.src = p.logo + '.' + EXTS[0];
+    img.onerror = function () { i++; if (i < srcs.length) { img.src = srcs[i]; } else { img.remove(); t.appendChild(fb); } };
+    img.src = srcs[0];
     t.appendChild(img); return t;
   }
   function partner(p) {
@@ -128,6 +130,17 @@
     }
     if (box.hasAttribute('data-paged')) { initPaged(box, kind); return; }
     (D[kind] || []).slice(0, limit || 999).forEach(function (it) { box.appendChild(card(kind, it)); });
+  });
+
+  /* ---------- images with a local fallback ---------- */
+  document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+    img.addEventListener('error', function () {
+      var f = img.getAttribute('data-fallback');
+      if (f && img.getAttribute('src') !== f) { img.src = f; return; }
+      var m = el('p', 'missing', 'The diagram could not be loaded. '); var l = el('a', '', 'View it on myanmar-can.com'); l.href = img.getAttribute('data-original') || '#'; m.appendChild(l);
+      if (img.parentNode) img.parentNode.replaceChild(m, img);
+    });
+    if (img.complete && !img.naturalWidth) img.dispatchEvent(new Event('error'));
   });
 
   /* ---------- home tabs ---------- */

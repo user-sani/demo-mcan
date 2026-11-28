@@ -1,7 +1,8 @@
 /* M-CAN content data. Edit this file to add or change items: every page reads from it.
    Each news/publication/multimedia item needs a unique id (used in the post page address).
    Optional "content": ["Paragraph 1", "Paragraph 2"] fills the post page; without it the excerpt is shown.
-   Partner logos: put each logo in the logos/ folder using the file name shown (any of png, jpg, jpeg, svg, webp). */
+   Partners: "logo" is the file in the logos/ folder; "url" is the partner website (optional).
+   To add a partner, save its logo in logos/ and add a line here. */
 window.MCAN = {
   pageSize: 6, /* items per page on the News, Publications and Multimedia pages */
   news: [
@@ -17,16 +18,16 @@ window.MCAN = {
     { id: "un-habitat-myanmar-youtube", title: "UN-Habitat Myanmar on YouTube", tag: "Video channel", url: "https://www.youtube.com/@un-habitatmyanmar4961", excerpt: "Watch videos, webinars and event recordings." }
   ],
   partners: [
-    { name: "AES Myanmar", logo: "logos/aes-myanmar" },
-    { name: "Back To Nature", logo: "logos/back-to-nature" },
-    { name: "Blue Temple", logo: "logos/blue-temple" },
-    { name: "Cynthia Design", logo: "logos/cynthia-design" },
-    { name: "Housing Now", logo: "logos/housing-now" },
-    { name: "Let’s Do It Myanmar", logo: "logos/lets-do-it-myanmar" },
-    { name: "MIMU", logo: "logos/mimu" },
-    { name: "Myanmar Underwater Organization", logo: "logos/myanmar-underwater-organization" },
-    { name: "Myanmar Water Academy", logo: "logos/myanmar-water-academy" },
-    { name: "Yoma", logo: "logos/yoma" },
-    { name: "MYANWEN", logo: "logos/myanwen" }
+    { name: "AES Myanmar", logo: "logos/aes-myanmar.png", url: "https://www.aesmyanmarcmi.org/" },
+    { name: "Back To Nature", logo: "logos/back-to-nature.jpg", url: "https://www.linkedin.com/company/back-to-nature-myanmar/?originalSubdomain=mm" },
+    { name: "Blue Temple", logo: "logos/blue-temple.jpg", url: "https://www.blue-temple.com" },
+    { name: "Cynthia Design", logo: "logos/cynthia-design.jpg" },
+    { name: "Housing Now", logo: "logos/housing-now.jpg", url: "https://www.housing-now.org" },
+    { name: "Let’s Do It Myanmar", logo: "logos/lets-do-it-myanmar.png", url: "https://www.facebook.com/LetsDoitMyanmar/" },
+    { name: "MIMU", logo: "logos/mimu.png", url: "https://themimu.info/" },
+    { name: "Myanmar Underwater Organization", logo: "logos/myanmar-underwater-organization.jpg", url: "https://coralmyanmar.com/" },
+    { name: "Myanmar Water Academy", logo: "logos/myanmar-water-academy.jpg", url: "https://www.myanmarwatersacademy.com/" },
+    { name: "Yoma", logo: "logos/yoma.jpg", url: "https://yomastrategic.com/" },
+    { name: "MYANWEN", logo: "logos/myanwen.png", url: "https://www.myanwen.org/" }
   ]
 };
